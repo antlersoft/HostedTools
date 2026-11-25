@@ -22,8 +22,8 @@ namespace com.antlersoft.HostedTools.Cloud
 
     public interface ICloudStorage : IDisposable
     {
-        ICloudObject GetObject(string bucket, string path, IHtExpression? condition=null);
-        Task<ICloudObject> GetObjectAsync(string bucket, string path, IHtExpression? condition=null);
+        ICloudObject? GetObject(string bucket, string path, IHtExpression? condition=null);
+        Task<ICloudObject?> GetObjectAsync(string bucket, string path, IHtExpression? condition=null);
         void DeleteObject(string bucket, string key, IHtExpression? condition=null);
         Task DeleteObjectAsync(string bucket, string key, IHtExpression? condition=null);
         IEnumerable<ICloudStorageKey> GetKeys(string bucket, string matchingPart, IHtExpression? condition = null);

@@ -82,6 +82,7 @@ namespace com.antlersoft.HostedTools.GtkHostLib
             catch (Exception ex)
             {
                 _startupError = ex;
+                Console.WriteLine(_startupError.ToString());
             }
             _cancelableMonitor = MonitorSource?.GetMonitor()?.Cast<ICancelableMonitor>();
             SetDefaultSize(1000, 700);
@@ -117,7 +118,6 @@ namespace com.antlersoft.HostedTools.GtkHostLib
             base.OnShowAll();
             if (_startupError != null)
             {
-                Console.WriteLine(_startupError.ToString());
                 new MessageDialog(this, DialogFlags.Modal, MessageType.Error, ButtonsType.Close, _startupError.ToString());
                 Close();
             }

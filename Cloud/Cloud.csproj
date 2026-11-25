@@ -6,6 +6,15 @@
     <AssemblyName>com.antlersoft.HostedTools.Cloud</AssemblyName>
     <RootNamespace>com.antlersoft.HostedTools.Cloud</RootNamespace>
   </PropertyGroup>
+  <PropertyGroup>
+    <PackageId>com.antlersoft.HostedTools.Cloud</PackageId>
+    <Version>1.3.0.1</Version>
+    <Title>Hosted Tools Cloud Access Interfaces</Title>
+    <Authors>Michael MacDonald</Authors>
+    <Description>Collection of provider-independent interfaces for using cloud functionality from Hosted Tools</Description>
+    <Copyright>Copyright 2026</Copyright>
+    <PackageTags>HostedTools</PackageTags>
+  </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="com.antlersoft.HostedTools.Interface" />

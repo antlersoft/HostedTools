@@ -4,16 +4,16 @@
     <OutputType>Library</OutputType>
     <RootNamespace>com.antlersoft.HostedTools.Pipeline</RootNamespace>
     <AssemblyName>com.antlersoft.HostedTools.Pipeline</AssemblyName>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
   </PropertyGroup>
   <PropertyGroup>
     <PackageId>com.antlersoft.HostedTools.Pipeline</PackageId>
-    <Version>2.0.0.1</Version>
+    <Version>2.1.0.1</Version>
     <Title>Hosted Tools Data Pipeline</Title>
     <Authors>Michael MacDonald</Authors>
     <Description>Classes for implementing data pipelines within Hosted Tools</Description>
     <PackageReleaseNotes>Initial release</PackageReleaseNotes>
-    <Copyright>Copyright 2016</Copyright>
+    <Copyright>Copyright 2016-2026</Copyright>
     <PackageTags>HostedTools;pipeline</PackageTags>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
