@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
+using System.Linq;
 using System.Text;
 using com.antlersoft.HostedTools.Framework.Interface;
 using com.antlersoft.HostedTools.Framework.Interface.Navigation;
@@ -37,12 +38,18 @@ namespace com.antlersoft.HostedTools.Pipeline
         private static ISettingDefinition ChainDescription = new MultiLineSettingDefinition("ChainDescription", "Pipeline", 10, "Description");
         private static ISettingDefinition LinkIndex = new SimpleSettingDefinition("LinkIndex","Pipeline.ChainTransform", "Index", "Index of item in chain (1-based)", typeof(int), "1", false, 0);
         private static ISettingDefinition IndexButtons = new ButtonsDefinition("IndexButtons", "Pipeline.ChainTransform", new [] { EditButton, ReplaceButton, InsertButton, DeleteButton});
+        static readonly PluginSelectionSettingDefinition TransformSelector =
+            new PluginSelectionSettingDefinition(PipelinePlugin.NodeFunc<IStemNode>, "Transform", "Pipeline.ChainTransform", "Data Transform",
+                "Click edit to change details of data transform");
+
 
         [Import]
         IJsonFactory JsonFactory { get; set; }
 
         [Import]
         INavigationManager NavigationManager {get;set;}
+        [ImportMany] public IEnumerable<IStemNode> Transforms;
+
 
         class DefinitionValidatable : HostedObjectBase, IValidatable
         {
@@ -71,7 +78,7 @@ namespace com.antlersoft.HostedTools.Pipeline
         }
 
         public TransformChain()
-            : base(new MenuItem("DevTools.Pipeline.Transform.Chain", "Chain transforms", typeof(TransformChain).FullName, "DevTools.Pipeline.Transform"), new[] { ChainDefinition.FullKey(), PipelinePlugin.Transform.FullKey(), ChainButtons.FullKey(), LinkIndex.FullKey(), IndexButtons.FullKey(), ChainDescription.FullKey() })
+            : base(new MenuItem("DevTools.Pipeline.Transform.Chain", "Chain transforms", typeof(TransformChain).FullName, "DevTools.Pipeline.Transform"), new[] { ChainDefinition.FullKey(), TransformSelector.FullKey(), ChainButtons.FullKey(), LinkIndex.FullKey(), IndexButtons.FullKey(), ChainDescription.FullKey() })
         {
             ChainDescription.InjectImplementation(typeof(IReadOnly), new CanBeReadOnly(true)); 
             IndexButtons.InjectImplementation(typeof(IReadOnly), new CanBeReadOnly(false));
@@ -174,12 +181,14 @@ namespace com.antlersoft.HostedTools.Pipeline
 
         public void AfterComposition()
         {
+            TransformSelector.SetPlugins(Transforms.Select(s => s.Cast<IPlugin>()).Where(s => s!=null).ToList(), SettingManager);
+
             UpdateChainDescription();
         }
 
         public IEnumerable<ISettingDefinition> Definitions
         {
-	        get { return new[] {ChainDefinition, ChainButtons, ChainDescription, LinkIndex, IndexButtons}; }
+	        get { return new[] {ChainDefinition, ChainButtons, ChainDescription, LinkIndex, IndexButtons, TransformSelector}; }
         }
 
         public Dictionary<string, Action<IWorkMonitor, ISetting>> ActionsBySettingKey
@@ -196,8 +205,8 @@ namespace com.antlersoft.HostedTools.Pipeline
                             {
                                 IPlugin transform =
                                     ((PluginSelectionItem)
-                                        PipelinePlugin.Transform.FindMatchingItem(
-                                            PipelinePlugin.Transform.Value<string>(SettingManager))).Plugin;
+                                        TransformSelector.FindMatchingItem(
+                                            TransformSelector.Value<string>(SettingManager))).Plugin;
                                 IPipelineNode node = transform.Cast<IPipelineNode>();
                                 if (node != null)
                                 {
@@ -245,8 +254,8 @@ namespace com.antlersoft.HostedTools.Pipeline
                             } else if (pressed == ReplaceButton) {
                                 IPlugin transform =
                                     ((PluginSelectionItem)
-                                        PipelinePlugin.Transform.FindMatchingItem(
-                                            PipelinePlugin.Transform.Value<string>(SettingManager))).Plugin;
+                                        TransformSelector.FindMatchingItem(
+                                            TransformSelector.Value<string>(SettingManager))).Plugin;
                                 IPipelineNode node = transform.Cast<IPipelineNode>();
                                 if (node != null)
                                 {
@@ -255,8 +264,8 @@ namespace com.antlersoft.HostedTools.Pipeline
                             } else if (pressed == InsertButton) {
                                 IPlugin transform =
                                     ((PluginSelectionItem)
-                                        PipelinePlugin.Transform.FindMatchingItem(
-                                            PipelinePlugin.Transform.Value<string>(SettingManager))).Plugin;
+                                        TransformSelector.FindMatchingItem(
+                                            TransformSelector.Value<string>(SettingManager))).Plugin;
                                 IPipelineNode node = transform.Cast<IPipelineNode>();
                                 if (node != null)
                                 {

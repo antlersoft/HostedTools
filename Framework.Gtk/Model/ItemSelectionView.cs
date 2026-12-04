@@ -14,6 +14,7 @@ namespace com.antlersoft.HostedTools.Framework.Gtk.Model
         private readonly ComboBoxText _combobox;
         private readonly ObservableCollection<object> _collection;
         internal INavigationManager Navigation;
+        private bool _resetOnce = false;
 
         public  override ISetting Setting {
             internal set {
@@ -40,7 +41,7 @@ namespace com.antlersoft.HostedTools.Framework.Gtk.Model
             {
                 if (_combobox.ActiveText!=null)
                 {
-                    SetNeedsSave(_combobox.ActiveText != Setting.GetRaw());
+                    SetNeedsSave(RawValue != Setting.GetRaw());
                 }
             };
             _combobox.Mapped += delegate (object sender, EventArgs args)
@@ -93,6 +94,12 @@ namespace com.antlersoft.HostedTools.Framework.Gtk.Model
 
         public override void Reset()
         {
+            bool restoreSetting = ! _resetOnce && NeedsSave();
+            object selectedObject = null;
+            if (restoreSetting && _combobox.Active>=0 && _combobox.Active < _collection.Count)
+            {
+                selectedObject = _collection[_combobox.Active];
+            }
             SetNeedsSave(false);
             _collection.Clear();
             _combobox.Model = new ListStore(typeof(string));
@@ -111,6 +118,15 @@ namespace com.antlersoft.HostedTools.Framework.Gtk.Model
                 _combobox.Active = ItemIndex(selectedItem);
             }
             SetNeedsSave(false);
+            if (restoreSetting && selectedObject != null && _collection.Contains(selectedObject))
+            {
+                int newIndex = ItemIndex(selectedObject);
+                if (newIndex != _combobox.Active)
+                {
+                    SetNeedsSave(true);
+                    _combobox.Active = newIndex;
+                }
+            }
         }
 
         private void Edit(object source, EventArgs args)

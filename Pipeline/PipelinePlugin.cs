@@ -37,7 +37,7 @@ namespace com.antlersoft.HostedTools.Pipeline
         public static readonly PluginSelectionSettingDefinition Sink =
             new PluginSelectionSettingDefinition(NodeFunc<ILeafNode>, "Sink", "Pipeline", "Data Sink",
                 "Click edit to change details of data destination");
-        public static readonly PluginSelectionSettingDefinition Transform =
+        static readonly PluginSelectionSettingDefinition Transform =
             new PluginSelectionSettingDefinition(NodeFunc<IStemNode>, "Transform", "Pipeline", "Data Transform",
                 "Click edit to change details of data transform");
         public static readonly SimpleSettingDefinition GridOutput = new SimpleSettingDefinition("GridOutput", "Pipeline", "Display in Grid", "May want to leave unchecked for large data", typeof(bool), "false", false, 0);
